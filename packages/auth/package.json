@@ -1,0 +1,24 @@
+{
+  "name": "@clinic/auth",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@clinic/db": "workspace:*",
+    "@clinic/env": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@clinic/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
