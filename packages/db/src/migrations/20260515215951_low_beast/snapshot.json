@@ -2,42 +2,22 @@
   "version": "8",
   "dialect": "postgres",
   "id": "71bd6283-03bb-4104-9530-79203b4de33f",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "ddl": [
     {
-      "values": [
-        "redirect",
-        "api_call",
-        "workflow",
-        "modal",
-        "none"
-      ],
+      "values": ["redirect", "api_call", "workflow", "modal", "none"],
       "name": "action_type",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "CONFIRMED",
-        "COMPLETED",
-        "CANCELLED",
-        "NO_SHOW"
-      ],
+      "values": ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"],
       "name": "appointment_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "AVAILABLE",
-        "BUSY",
-        "ON_LEAVE",
-        "OFF_DUTY",
-        "IN_MEETING"
-      ],
+      "values": ["AVAILABLE", "BUSY", "ON_LEAVE", "OFF_DUTY", "IN_MEETING"],
       "name": "availability_status",
       "entityType": "enums",
       "schema": "public"
@@ -58,22 +38,13 @@
       "schema": "public"
     },
     {
-      "values": [
-        "LEFT",
-        "RIGHT",
-        "BOTH"
-      ],
+      "values": ["LEFT", "RIGHT", "BOTH"],
       "name": "breast",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "FULL",
-        "PART_TIME",
-        "CONSULTANT",
-        "VISITING"
-      ],
+      "values": ["FULL", "PART_TIME", "CONSULTANT", "VISITING"],
       "name": "doctor_type",
       "entityType": "enums",
       "schema": "public"
@@ -93,13 +64,7 @@
       "schema": "public"
     },
     {
-      "values": [
-        "BREAST",
-        "BOTTLE",
-        "FORMULA",
-        "SOLID",
-        "MIXED"
-      ],
+      "values": ["BREAST", "BOTTLE", "FORMULA", "SOLID", "MIXED"],
       "name": "feeding_type",
       "entityType": "enums",
       "schema": "public"
@@ -120,76 +85,43 @@
       "schema": "public"
     },
     {
-      "values": [
-        "MALE",
-        "FEMALE",
-        "OTHER",
-        "PREFER_NOT_TO_SAY"
-      ],
+      "values": ["MALE", "FEMALE", "OTHER", "PREFER_NOT_TO_SAY"],
       "name": "gender",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "COMPLETED",
-        "PENDING",
-        "CANCELLED",
-        "OVERDUE"
-      ],
+      "values": ["COMPLETED", "PENDING", "CANCELLED", "OVERDUE"],
       "name": "immunization_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "IN_PROGRESS",
-        "COMPLETED",
-        "CANCELLED"
-      ],
+      "values": ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELLED"],
       "name": "lab_test_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "SINGLE",
-        "MARRIED",
-        "DIVORCED",
-        "WIDOWED",
-        "SEPARATED"
-      ],
+      "values": ["SINGLE", "MARRIED", "DIVORCED", "WIDOWED", "SEPARATED"],
       "name": "marital_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "WEIGHT",
-        "HEIGHT",
-        "BMI",
-        "HEAD_CIRCUMFERENCE"
-      ],
+      "values": ["WEIGHT", "HEIGHT", "BMI", "HEAD_CIRCUMFERENCE"],
       "name": "measurement_type",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "high",
-        "medium",
-        "low"
-      ],
+      "values": ["high", "medium", "low"],
       "name": "notification_priority",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "read",
-        "unread"
-      ],
+      "values": ["read", "unread"],
       "name": "notification_status",
       "entityType": "enums",
       "schema": "public"
@@ -207,82 +139,43 @@
       "schema": "public"
     },
     {
-      "values": [
-        "CASH",
-        "CARD",
-        "INSURANCE",
-        "BANK_TRANSFER",
-        "MOBILE_MONEY"
-      ],
+      "values": ["CASH", "CARD", "INSURANCE", "BANK_TRANSFER", "MOBILE_MONEY"],
       "name": "payment_method",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PAID",
-        "UNPAID",
-        "PENDING",
-        "REFUNDED",
-        "PARTIAL"
-      ],
+      "values": ["PAID", "UNPAID", "PENDING", "REFUNDED", "PARTIAL"],
       "name": "payment_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "active",
-        "completed",
-        "cancelled",
-        "expired",
-        "on_hold"
-      ],
+      "values": ["active", "completed", "cancelled", "expired", "on_hold"],
       "name": "prescription_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "SMS",
-        "EMAIL",
-        "PUSH",
-        "CALL"
-      ],
+      "values": ["SMS", "EMAIL", "PUSH", "CALL"],
       "name": "reminder_method",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "PENDING",
-        "SENT",
-        "FAILED",
-        "CANCELLED"
-      ],
+      "values": ["PENDING", "SENT", "FAILED", "CANCELLED"],
       "name": "reminder_status",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "ADMIN",
-        "DOCTOR",
-        "STAFF",
-        "PATIENT",
-        "RECEPTIONIST"
-      ],
+      "values": ["ADMIN", "DOCTOR", "STAFF", "PATIENT", "RECEPTIONIST"],
       "name": "role",
       "entityType": "enums",
       "schema": "public"
     },
     {
-      "values": [
-        "MILD",
-        "MODERATE",
-        "SEVERE",
-        "CRITICAL"
-      ],
+      "values": ["MILD", "MODERATE", "SEVERE", "CRITICAL"],
       "name": "severity",
       "entityType": "enums",
       "schema": "public"
@@ -9440,14 +9333,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "account_user_id_user_id_fkey",
@@ -9457,14 +9346,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "file_user_id_user_id_fkey",
@@ -9474,14 +9359,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "folder_id"
-      ],
+      "columns": ["folder_id"],
       "schemaTo": "public",
       "tableTo": "folder",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "file_folder_id_folder_id_fkey",
@@ -9491,14 +9372,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "folder_user_id_user_id_fkey",
@@ -9508,14 +9385,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "parent_id"
-      ],
+      "columns": ["parent_id"],
       "schemaTo": "public",
       "tableTo": "folder",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "folder_parent_id_folder_id_fkey",
@@ -9525,14 +9398,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "created_by"
-      ],
+      "columns": ["created_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "name": "invite_created_by_user_id_fkey",
@@ -9542,14 +9411,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "used_by"
-      ],
+      "columns": ["used_by"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "SET NULL",
       "name": "invite_used_by_user_id_fkey",
@@ -9559,14 +9424,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "session_user_id_user_id_fkey",
@@ -9576,14 +9437,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "two_factor_user_id_user_id_fkey",
@@ -9593,14 +9450,10 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "schemaTo": "public",
       "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
+      "columnsTo": ["id"],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
       "name": "user_quota_user_id_user_id_fkey",
@@ -9609,10 +9462,7 @@
       "table": "user_quota"
     },
     {
-      "columns": [
-        "user_id",
-        "clinic_id"
-      ],
+      "columns": ["user_id", "clinic_id"],
       "nameExplicit": false,
       "name": "users_to_clinic_pkey",
       "entityType": "pks",
@@ -9620,9 +9470,7 @@
       "table": "users_to_clinic"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "account_pkey",
       "schema": "public",
@@ -9630,9 +9478,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "adverse_event_pkey",
       "schema": "public",
@@ -9640,9 +9486,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "appointment_pkey",
       "schema": "public",
@@ -9650,9 +9494,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "clinic_pkey",
       "schema": "public",
@@ -9660,9 +9502,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "clinic_setting_pkey",
       "schema": "public",
@@ -9670,9 +9510,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "key"
-      ],
+      "columns": ["key"],
       "nameExplicit": false,
       "name": "config_store_pkey",
       "schema": "public",
@@ -9680,9 +9518,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "developmental_check_pkey",
       "schema": "public",
@@ -9690,9 +9526,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "developmental_milestones_pkey",
       "schema": "public",
@@ -9700,9 +9534,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "diagnosis_pkey",
       "schema": "public",
@@ -9710,9 +9542,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "doctor_pkey",
       "schema": "public",
@@ -9720,9 +9550,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "dose_guidelines_pkey",
       "schema": "public",
@@ -9730,9 +9558,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "drugs_pkey",
       "schema": "public",
@@ -9740,9 +9566,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "feeding_logs_pkey",
       "schema": "public",
@@ -9750,9 +9574,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "file_pkey",
       "schema": "public",
@@ -9760,9 +9582,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "files_upload_pkey",
       "schema": "public",
@@ -9770,9 +9590,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "folder_pkey",
       "schema": "public",
@@ -9780,9 +9598,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "growth_record_pkey",
       "schema": "public",
@@ -9790,9 +9606,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "guardians_pkey",
       "schema": "public",
@@ -9800,9 +9614,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "immunization_pkey",
       "schema": "public",
@@ -9810,9 +9622,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "code"
-      ],
+      "columns": ["code"],
       "nameExplicit": false,
       "name": "invite_pkey",
       "schema": "public",
@@ -9820,9 +9630,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "lab_test_pkey",
       "schema": "public",
@@ -9830,9 +9638,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "medical_record_pkey",
       "schema": "public",
@@ -9840,9 +9646,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "medication_dispenses_pkey",
       "schema": "public",
@@ -9850,9 +9654,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "notification_pkey",
       "schema": "public",
@@ -9860,9 +9662,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "patient_pkey",
       "schema": "public",
@@ -9870,9 +9670,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "patient_bill_pkey",
       "schema": "public",
@@ -9880,9 +9678,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "payment_pkey",
       "schema": "public",
@@ -9890,9 +9686,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "prescribed_items_pkey",
       "schema": "public",
@@ -9900,9 +9694,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "prescriptions_pkey",
       "schema": "public",
@@ -9910,9 +9702,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "prescription_logs_pkey",
       "schema": "public",
@@ -9920,9 +9710,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "rating_pkey",
       "schema": "public",
@@ -9930,9 +9718,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "reminder_pkey",
       "schema": "public",
@@ -9940,9 +9726,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "service_pkey",
       "schema": "public",
@@ -9950,9 +9734,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "session_pkey",
       "schema": "public",
@@ -9960,9 +9742,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "staff_pkey",
       "schema": "public",
@@ -9970,9 +9750,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "two_factor_pkey",
       "schema": "public",
@@ -9980,9 +9758,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "user_pkey",
       "schema": "public",
@@ -9990,9 +9766,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "nameExplicit": false,
       "name": "user_quota_pkey",
       "schema": "public",
@@ -10000,9 +9774,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "vaccine_inventory_pkey",
       "schema": "public",
@@ -10010,9 +9782,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "vaccine_schedule_pkey",
       "schema": "public",
@@ -10020,9 +9790,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "verification_pkey",
       "schema": "public",
@@ -10030,9 +9798,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "vital_sign_pkey",
       "schema": "public",
@@ -10040,9 +9806,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "who_growth_standards_pkey",
       "schema": "public",
@@ -10050,9 +9814,7 @@
       "entityType": "pks"
     },
     {
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "name": "working_day_pkey",
       "schema": "public",
@@ -10061,9 +9823,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "nullsNotDistinct": false,
       "name": "users_to_clinic_user_id_key",
       "schema": "public",
@@ -10072,9 +9832,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "clinic_id"
-      ],
+      "columns": ["clinic_id"],
       "nullsNotDistinct": false,
       "name": "clinic_setting_clinic_id_key",
       "schema": "public",
@@ -10083,9 +9841,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "medical_id"
-      ],
+      "columns": ["medical_id"],
       "nullsNotDistinct": false,
       "name": "diagnosis_medical_id_key",
       "schema": "public",
@@ -10094,9 +9850,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "nullsNotDistinct": false,
       "name": "doctor_user_id_key",
       "schema": "public",
@@ -10105,9 +9859,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "name"
-      ],
+      "columns": ["name"],
       "nullsNotDistinct": false,
       "name": "drugs_name_key",
       "schema": "public",
@@ -10116,9 +9868,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "slug"
-      ],
+      "columns": ["slug"],
       "nullsNotDistinct": false,
       "name": "file_slug_key",
       "schema": "public",
@@ -10127,9 +9877,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "record_id"
-      ],
+      "columns": ["record_id"],
       "nullsNotDistinct": false,
       "name": "immunization_record_id_key",
       "schema": "public",
@@ -10138,9 +9886,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "nullsNotDistinct": false,
       "name": "patient_user_id_key",
       "schema": "public",
@@ -10149,9 +9895,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "email"
-      ],
+      "columns": ["email"],
       "nullsNotDistinct": false,
       "name": "patient_email_key",
       "schema": "public",
@@ -10160,9 +9904,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "appointment_id"
-      ],
+      "columns": ["appointment_id"],
       "nullsNotDistinct": false,
       "name": "payment_appointment_id_key",
       "schema": "public",
@@ -10171,9 +9913,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "appointment_id"
-      ],
+      "columns": ["appointment_id"],
       "nullsNotDistinct": false,
       "name": "reminder_appointment_id_key",
       "schema": "public",
@@ -10182,9 +9922,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "token"
-      ],
+      "columns": ["token"],
       "nullsNotDistinct": false,
       "name": "session_token_key",
       "schema": "public",
@@ -10193,9 +9931,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
+      "columns": ["user_id"],
       "nullsNotDistinct": false,
       "name": "staff_user_id_key",
       "schema": "public",
@@ -10204,9 +9940,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "email"
-      ],
+      "columns": ["email"],
       "nullsNotDistinct": false,
       "name": "user_email_key",
       "schema": "public",
@@ -10215,9 +9949,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "medical_id"
-      ],
+      "columns": ["medical_id"],
       "nullsNotDistinct": false,
       "name": "vital_sign_medical_id_key",
       "schema": "public",
@@ -10226,9 +9958,7 @@
     },
     {
       "nameExplicit": false,
-      "columns": [
-        "encounter_id"
-      ],
+      "columns": ["encounter_id"],
       "nullsNotDistinct": false,
       "name": "vital_sign_encounter_id_key",
       "schema": "public",

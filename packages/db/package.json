@@ -1,31 +1,55 @@
 {
   "name": "@clinic/db",
   "type": "module",
+  "imports": {
+    "#@/*": "./src/*.ts"
+  },
   "exports": {
     ".": {
       "default": "./src/index.ts"
     },
     "./*": {
       "default": "./src/*.ts"
-    }
+    },
+    "./validator": "./src/validators.ts",
+    "./schema": "./src/schema/index.ts",
+    "./queries": "./src/queries.ts",
+    "./mutations": "./src/mutations.ts"
   },
   "scripts": {
-    "db:push": "drizzle-kit push",
-    "db:generate": "drizzle-kit generate",
-    "db:studio": "drizzle-kit studio",
-    "db:migrate": "drizzle-kit migrate"
+    "db:push": "dotenvx run -f ../env/.env -- drizzle-kit push",
+    "db:generate": "dotenvx run -f ../env/.env -- drizzle-kit generate",
+    "db:dev": "dotenvx run -f ../env/.env -- drizzle-kit dev",
+    "db:reset": "dotenvx run -f ../env/.env -- bun ./src/reset.ts",
+    "db:studio": "dotenvx run -f ../env/.env -- drizzle-kit studio",
+    "db:migrate": "dotenvx run -f ../env/.env -- drizzle-kit migrate",
+    "db:seed": "dotenvx run -f ../env/.env -- bun ./src/seed.ts",
+    "check-types": "tsc --noEmit --incremental --tsBuildInfoFile .tsbuildinfo --project ./tsconfig.json --noEmitOnError",
+    "lint": "biome lint --write",
+    "check": "bun check-types && bun biome check",
+    "format": "biome format --write"
   },
   "dependencies": {
     "@clinic/env": "workspace:*",
+    "@clinic/logger": "workspace:*",
+    "@faker-js/faker": "10.4.0",
     "dotenv": "catalog:",
     "drizzle-orm": "catalog:",
-    "pg": "^8.17.1",
+    "pg": "^8.20.0",
+    "postgres": "catalog:",
+    "react-aria-components": "1.17.0",
+    "react-day-picker": "10.0.0",
+    "tailwind-variants": "3.2.2",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@clinic/config": "workspace:*",
     "@types/pg": "catalog:",
-    "drizzle-kit": "^0.31.8",
+    "drizzle-kit": "catalog:",
+    "@types/node": "catalog:",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@tanstack/react-start": "catalog:"
   }
 }

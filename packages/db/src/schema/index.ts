@@ -4,6 +4,7 @@ import * as typeEnums from "#@/schema/types"; // Import your enums file
 
 export * from "#@/schema/types";
 export * from "#@/seed/views";
+
 export * from "./relations";
 
 // Destructured individual exports for clean application-wide resolution
@@ -74,12 +75,12 @@ export const {
 	roleEnum,
 	severityEnum,
 	statusEnum,
-	weekdayEnum,
+	weekdayEnum
 } = clinicSchema;
 
 // Spread enums directly into the migration dictionary context
 export const schema = {
 	...authSchema,
 	...clinicSchema,
-	...typeEnums, // Directly includes enums like severityEnum so Drizzle tracks dependencies
+	...typeEnums // Directly includes enums like severityEnum so Drizzle tracks dependencies
 };

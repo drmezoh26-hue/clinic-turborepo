@@ -9,7 +9,12 @@
       "default": "./src/*.ts"
     }
   },
-  "scripts": {},
+  "scripts": {
+    "check-types": "tsc --noEmit --incremental --tsBuildInfoFile .tsbuildinfo --project ./tsconfig.json --noEmitOnError",
+    "lint": "biome lint --write",
+    "check": "bun check-types && bun biome check",
+    "format": "biome format --write"
+  },
   "dependencies": {
     "@clinic/auth": "workspace:*",
     "@clinic/db": "workspace:*",
@@ -19,6 +24,7 @@
     "@orpc/server": "catalog:",
     "@orpc/zod": "catalog:",
     "@types/pg": "catalog:",
+    "decimal.js": "10.6.0",
     "dotenv": "catalog:",
     "drizzle-orm": "catalog:",
     "zod": "catalog:"

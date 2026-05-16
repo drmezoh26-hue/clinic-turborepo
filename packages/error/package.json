@@ -1,0 +1,19 @@
+{
+  "name": "@clinic/error",
+  "module": "src/index.ts",
+  "type": "module",
+  "devDependencies": {
+    "@clinic/config": "workspace:*",
+    "@types/bun": "latest"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "peerDependencies": {
+    "evlog": "^2.17.0",
+    "typescript": "^6"
+  }
+}

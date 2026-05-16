@@ -9,16 +9,26 @@
       "default": "./src/*.ts"
     }
   },
-  "scripts": {},
+  "scripts": {
+    "generate": "dotenvx run -f ../env/.env -- bunx @better-auth/cli generate --config ./src/index.ts",
+    "check-types": "tsc --noEmit --incremental --tsBuildInfoFile .tsbuildinfo --project ./tsconfig.json --noEmitOnError",
+    "lint": "biome lint --write",
+    "check": "bun check-types && bun biome check",
+    "format": "biome format --write"
+  },
   "dependencies": {
     "@clinic/db": "workspace:*",
     "@clinic/env": "workspace:*",
     "better-auth": "catalog:",
     "dotenv": "catalog:",
+    "std-env": "4.1.0",
     "zod": "catalog:"
   },
   "devDependencies": {
     "@clinic/config": "workspace:*",
     "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "@tanstack/react-start": "catalog:"
   }
 }

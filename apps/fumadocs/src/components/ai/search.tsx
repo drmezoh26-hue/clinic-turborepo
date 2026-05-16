@@ -1,8 +1,16 @@
 "use client";
-import { useChat, type UseChatHelpers } from "@ai-sdk/react";
+import { type UseChatHelpers, useChat } from "@ai-sdk/react";
 import { Presence } from "@radix-ui/react-presence";
 import { DefaultChatTransport, type Tool, type UIToolInvocation } from "ai";
-import { Loader2, MessageCircleIcon, RefreshCw, SearchIcon, Send, X } from "lucide-react";
+import {
+  AlertTriangle,
+  Loader2,
+  MessageCircleIcon,
+  RefreshCw,
+  SearchIcon,
+  Send,
+  X,
+} from "lucide-react";
 import {
   type ComponentProps,
   createContext,
@@ -15,8 +23,8 @@ import {
   useRef,
   useState,
 } from "react";
-
-import type { ChatUIMessage, SearchTool } from "../../app/api/chat/route";
+import type { ChatUIMessage, SearchTool } from "@/app/api/med/route";
+import type { PediatricContext, SafetyCheck } from "@/types/search";
 import { cn } from "../../lib/cn";
 import { Markdown } from "../markdown";
 import { buttonVariants } from "../ui/button";
@@ -27,8 +35,13 @@ const Context = createContext<{
   chat: UseChatHelpers<ChatUIMessage>;
 } | null>(null);
 
-export function AISearchPanelHeader({ className, ...props }: ComponentProps<"div">) {
-  const { setOpen } = useAISearchContext();
+export function AISearchPanelHeader({
+  className,
+  ...props
+}: ComponentProps<"div">) {
+  const context = useAISearchContext();
+  if (!context) return null;
+  const { setOpen } = context;
 
   return (
     <div
@@ -39,13 +52,15 @@ export function AISearchPanelHeader({ className, ...props }: ComponentProps<"div
       {...props}
     >
       <div className="px-3 py-2 flex-1">
-        <p className="text-sm font-medium mb-2">AI Chat</p>
+        <p className="text-sm font-medium mb-2">AI Pediatric Assistant</p>
         <p className="text-xs text-fd-muted-foreground">
-          AI can be inaccurate, please verify the answers.
+          AI provides educational information only. Always consult your
+          pediatrician for medical advice.
         </p>
       </div>
 
       <button
+        type="button"
         aria-label="Close"
         tabIndex={-1}
         className={cn(
@@ -64,7 +79,10 @@ export function AISearchPanelHeader({ className, ...props }: ComponentProps<"div
 }
 
 export function AISearchInputActions() {
-  const { messages, status, setMessages, regenerate } = useChatContext();
+  const chatContext = useChatContext();
+  if (!chatContext) return null;
+
+  const { messages, status, setMessages, regenerate } = chatContext;
   const isLoading = status === "streaming";
 
   if (messages.length === 0) return null;
@@ -105,10 +123,26 @@ export function AISearchInputActions() {
 }
 
 const StorageKeyInput = "__ai_search_input";
-export function AISearchInput(props: ComponentProps<"form">) {
-  const { status, sendMessage, stop } = useChatContext();
-  const [input, setInput] = useState(() => localStorage.getItem(StorageKeyInput) ?? "");
-  const isLoading = status === "streaming" || status === "submitted";
+export function AISearchInput(
+  props: ComponentProps<"form"> & {
+    onEmergencyDetected?: (warning: SafetyCheck) => void;
+  },
+) {
+  const chatContext = useChatContext();
+  const [input, setInput] = useState(
+    () => localStorage.getItem(StorageKeyInput) ?? "",
+  );
+  const isLoading =
+    chatContext?.status === "streaming" || chatContext?.status === "submitted";
+
+  useEffect(() => {
+    if (isLoading) document.getElementById("nd-ai-input")?.focus();
+  }, [isLoading]);
+
+  if (!chatContext) return null;
+
+  const { status, sendMessage, stop } = chatContext;
+
   const onStart = (e?: SyntheticEvent) => {
     e?.preventDefault();
     const message = input.trim();
@@ -121,7 +155,7 @@ export function AISearchInput(props: ComponentProps<"form">) {
           type: "data-client",
           data: {
             location: location.href,
-          },
+          } as { location: string; pediatricContext?: PediatricContext },
         },
         {
           type: "text",
@@ -133,15 +167,19 @@ export function AISearchInput(props: ComponentProps<"form">) {
     localStorage.removeItem(StorageKeyInput);
   };
 
-  useEffect(() => {
-    if (isLoading) document.getElementById("nd-ai-input")?.focus();
-  }, [isLoading]);
-
   return (
-    <form {...props} className={cn("flex items-start pe-2", props.className)} onSubmit={onStart}>
+    <form
+      {...props}
+      className={cn("flex items-start pe-2", props.className)}
+      onSubmit={onStart}
+    >
       <Input
         value={input}
-        placeholder={isLoading ? "AI is answering..." : "Ask a question"}
+        placeholder={
+          isLoading
+            ? "AI is answering..."
+            : "Ask about symptoms, medications, or child development..."
+        }
         autoFocus
         className="p-3"
         disabled={status === "streaming" || status === "submitted"}
@@ -222,7 +260,10 @@ function List(props: Omit<ComponentProps<"div">, "dir">) {
     <div
       ref={containerRef}
       {...props}
-      className={cn("fd-scroll-container overflow-y-auto min-w-0 flex flex-col", props.className)}
+      className={cn(
+        "fd-scroll-container overflow-y-auto min-w-0 flex flex-col",
+        props.className,
+      )}
     >
       {props.children}
     </div>
@@ -251,11 +292,14 @@ function Input(props: ComponentProps<"textarea">) {
 }
 
 const roleName: Record<string, string> = {
-  user: "you",
-  assistant: "fumadocs",
+  user: "Parent/Caregiver",
+  assistant: "Pediatric Assistant",
 };
 
-function Message({ message, ...props }: { message: ChatUIMessage } & ComponentProps<"div">) {
+function Message({
+  message,
+  ...props
+}: { message: ChatUIMessage } & ComponentProps<"div">) {
   let markdown = "";
   const searchCalls: UIToolInvocation<SearchTool>[] = [];
 
@@ -275,7 +319,7 @@ function Message({ message, ...props }: { message: ChatUIMessage } & ComponentPr
   }
 
   return (
-    <div onClick={(e) => e.stopPropagation()} {...props}>
+    <div {...props}>
       <p
         className={cn(
           "mb-1 text-sm font-medium text-fd-muted-foreground",
@@ -296,9 +340,15 @@ function Message({ message, ...props }: { message: ChatUIMessage } & ComponentPr
           >
             <SearchIcon className="size-4" />
             {call.state === "output-error" || call.state === "output-denied" ? (
-              <p className="text-fd-error">{call.errorText ?? "Failed to search"}</p>
+              <p className="text-fd-error">
+                {call.errorText ?? "Failed to search"}
+              </p>
             ) : (
-              <p>{!call.output ? "Searching…" : `${call.output.length} search results`}</p>
+              <p>
+                {!call.output
+                  ? "Searching medical database..."
+                  : `Found ${call.output.length} relevant resources`}
+              </p>
             )}
           </div>
         );
@@ -317,7 +367,9 @@ export function AISearch({ children }: { children: ReactNode }) {
   });
 
   return (
-    <Context value={useMemo(() => ({ chat, open, setOpen }), [chat, open])}>{children}</Context>
+    <Context value={useMemo(() => ({ chat, open, setOpen }), [chat, open])}>
+      {children}
+    </Context>
   );
 }
 
@@ -326,16 +378,18 @@ export function AISearchTrigger({
   className,
   ...props
 }: ComponentProps<"button"> & { position?: "default" | "float" }) {
-  const { open, setOpen } = useAISearchContext();
+  const context = useAISearchContext();
+  if (!context) return null;
+  const { open, setOpen } = context;
 
+  const newLocal =
+    "fixed bottom-4 gap-3 w-24 inset-e-[calc(--spacing(4)+var(--removed-body-scroll-bar-size,0))] shadow-lg z-20 transition-[translate,opacity]";
   return (
     <button
+      type={props.type || "button"}
       data-state={open ? "open" : "closed"}
       className={cn(
-        position === "float" && [
-          "fixed bottom-4 gap-3 w-24 inset-e-[calc(--spacing(4)+var(--removed-body-scroll-bar-size,0px))] shadow-lg z-20 transition-[translate,opacity]",
-          open && "translate-y-10 opacity-0",
-        ],
+        position === "float" && [newLocal, open && "translate-y-10 opacity-0"],
         className,
       )}
       onClick={() => setOpen(!open)}
@@ -347,11 +401,13 @@ export function AISearchTrigger({
 }
 
 export function AISearchPanel() {
-  const { open, setOpen } = useAISearchContext();
-  useHotKey();
+  const context = useAISearchContext();
+  if (!context) return null;
+  const { open, setOpen } = context;
 
   return (
     <>
+      <HotKeyHandler />
       <style>
         {`
         @keyframes ask-ai-open {
@@ -377,7 +433,14 @@ export function AISearchPanel() {
             "fixed inset-0 z-30 backdrop-blur-xs bg-fd-overlay lg:hidden",
             open ? "animate-fd-fade-in" : "animate-fd-fade-out",
           )}
+          role="dialog"
+          aria-modal="true"
           onClick={() => setOpen(false)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              setOpen(false);
+            }
+          }}
         />
       </Presence>
       <Presence present={open}>
@@ -407,9 +470,15 @@ export function AISearchPanel() {
   );
 }
 
-export function AISearchPanelList({ className, style, ...props }: ComponentProps<"div">) {
-  const chat = useChatContext();
-  const messages = chat.messages.filter((msg) => msg.role !== "system");
+export function AISearchPanelList({
+  className,
+  style,
+  ...props
+}: ComponentProps<"div">) {
+  const chatContext = useChatContext();
+  if (!chatContext) return null;
+
+  const messages = chatContext.messages.filter((msg) => msg.role !== "system");
 
   return (
     <List
@@ -424,16 +493,19 @@ export function AISearchPanelList({ className, style, ...props }: ComponentProps
       {messages.length === 0 ? (
         <div className="text-sm text-fd-muted-foreground/80 size-full flex flex-col items-center justify-center text-center gap-2">
           <MessageCircleIcon fill="currentColor" stroke="none" />
-          <p onClick={(e) => e.stopPropagation()}>Start a new chat below.</p>
+          <p>Ask me anything about pediatric care.</p>
+          <p className="text-xs">
+            I can help with symptoms, medications, vaccines, and development.
+          </p>
         </div>
       ) : (
         <div className="flex flex-col px-3 gap-4">
-          {chat.error && (
+          {chatContext.error && (
             <div className="p-2 bg-fd-secondary text-fd-secondary-foreground border rounded-lg">
               <p className="text-xs text-fd-muted-foreground mb-1">
-                Request Failed: {chat.error.name}
+                Request Failed: {chatContext.error.name}
               </p>
-              <p className="text-sm">{chat.error.message}</p>
+              <p className="text-sm">{chatContext.error.message}</p>
             </div>
           )}
           {messages.map((item) => (
@@ -445,8 +517,15 @@ export function AISearchPanelList({ className, style, ...props }: ComponentProps
   );
 }
 
+function HotKeyHandler() {
+  useHotKey();
+  return null;
+}
+
 export function useHotKey() {
-  const { open, setOpen } = useAISearchContext();
+  const context = use(Context);
+  const open = context?.open ?? false;
+  const setOpen = context?.setOpen ?? (() => {});
 
   const onKeyPress = useEffectEvent((e: KeyboardEvent) => {
     if (e.key === "Escape" && open) {
@@ -467,9 +546,243 @@ export function useHotKey() {
 }
 
 export function useAISearchContext() {
-  return use(Context)!;
+  return use(Context);
 }
 
 function useChatContext() {
-  return use(Context)!.chat;
+  return use(Context)?.chat;
+}
+
+// Pediatric-specific component
+export function PediatricAISearchPanel({
+  patientContext,
+  onEmergencyFlag,
+}: {
+  patientContext?: PediatricContext;
+  onEmergencyFlag?: (warning: SafetyCheck) => void;
+}) {
+  const [safetyWarnings, setSafetyWarnings] = useState<SafetyCheck[]>([]);
+
+  const chat = useChat<ChatUIMessage>({
+    id: "pediatric-search",
+    transport: new DefaultChatTransport({
+      api: "/api/chat",
+      headers: patientContext
+        ? {
+            "X-Patient-Context": JSON.stringify(patientContext),
+          }
+        : undefined,
+    }),
+    onToolCall: async ({ toolCall }) => {
+      if (
+        toolCall.toolName === "assessUrgency" &&
+        "result" in toolCall &&
+        toolCall.result
+      ) {
+        const result = toolCall.result as unknown as SafetyCheck;
+        if (result.requiresMedicalAttention) {
+          setSafetyWarnings((prev) => [...prev, result]);
+          onEmergencyFlag?.(result);
+        }
+      }
+    },
+  });
+
+  const [showAgeInput, setShowAgeInput] = useState(!patientContext?.patientAge);
+
+  const handleQuickQuestion = (query: string) => {
+    void chat.sendMessage({
+      role: "user",
+      parts: [
+        {
+          type: "data-client",
+          data: {
+            location: location.href,
+            pediatricContext: patientContext,
+          },
+        },
+        {
+          type: "text",
+          text: query,
+        },
+      ],
+    });
+  };
+
+  const handleAgeSet = (age: number, unit: "months" | "years") => {
+    setShowAgeInput(false);
+    void chat.sendMessage({
+      role: "user",
+      parts: [
+        {
+          type: "data-client",
+          data: {
+            location: location.href,
+            pediatricContext: {
+              ...patientContext,
+              patientAge: age,
+              patientAgeUnit: unit,
+            },
+          },
+        },
+        { type: "text", text: `My child is ${age} ${unit} old.` },
+      ],
+    });
+  };
+
+  return (
+    <div className="pediatric-ai-search flex flex-col h-full">
+      {safetyWarnings.length > 0 && <SafetyAlert warnings={safetyWarnings} />}
+
+      {showAgeInput && <AgeContextInput onAgeSet={handleAgeSet} />}
+
+      <QuickActionsSection onQuickAction={handleQuickQuestion} />
+
+      <div className="flex-1 overflow-hidden">
+        <AISearchPanelList />
+      </div>
+
+      <div className="border-t pt-4">
+        <AISearchInput />
+      </div>
+    </div>
+  );
+}
+
+// Quick actions component for common pediatric queries
+function QuickActionsSection({
+  onQuickAction,
+}: {
+  onQuickAction: (action: string) => void;
+}) {
+  const quickActions = [
+    { label: "🤒 Fever", query: "What should I do if my child has a fever?" },
+    {
+      label: "💊 Medication",
+      query: "What are safe medication dosages for children?",
+    },
+    {
+      label: "💉 Vaccines",
+      query: "What vaccines does my child need and when?",
+    },
+    {
+      label: "📈 Growth",
+      query: "What are the developmental milestones for my child's age?",
+    },
+    {
+      label: "🍼 Feeding",
+      query: "What are age-appropriate feeding guidelines?",
+    },
+    {
+      label: "🚨 Emergency",
+      query: "When should I take my child to the emergency room?",
+    },
+    { label: "😴 Sleep", query: "How much sleep does my child need by age?" },
+    { label: "🦷 Teething", query: "How can I help my teething baby?" },
+  ];
+
+  return (
+    <div className="grid grid-cols-2 gap-2 p-3 border-b">
+      <p className="col-span-2 text-xs text-fd-muted-foreground mb-1">
+        Quick Questions:
+      </p>
+      {quickActions.map((action) => (
+        <button
+          type="button"
+          key={action.label}
+          onClick={() => onQuickAction(action.query)}
+          className="text-left p-2 text-sm rounded-lg border hover:bg-accent transition-colors"
+        >
+          {action.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// Safety alert component
+function SafetyAlert({ warnings }: { warnings: SafetyCheck[] }) {
+  const urgentWarnings = warnings.filter(
+    (w) => w.urgencyLevel === "emergency" || w.urgencyLevel === "urgent",
+  );
+
+  if (urgentWarnings.length === 0) return null;
+
+  return (
+    <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4 mx-3 mt-3 rounded">
+      <div className="flex items-start">
+        <AlertTriangle className="h-5 w-5 text-red-500 mt-0.5" />
+        <div className="ml-3">
+          <h3 className="text-sm font-medium text-red-800">
+            ⚠️ Requires Immediate Medical Attention
+          </h3>
+          <div className="mt-2 text-sm text-red-700 space-y-1">
+            {urgentWarnings.map((warning, idx) => (
+              <p key={warning.recommendation || idx}>
+                {warning.recommendation}
+              </p>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-red-600">
+            This is not a substitute for professional medical advice. Please
+            seek immediate care.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Age context input component
+function AgeContextInput({
+  onAgeSet,
+}: {
+  onAgeSet: (age: number, unit: "months" | "years") => void;
+}) {
+  const [age, setAge] = useState("");
+  const [unit, setUnit] = useState<"months" | "years">("months");
+
+  const handleSubmit = () => {
+    const ageNum = parseInt(age, 10);
+    if (!Number.isNaN(ageNum) && ageNum > 0) {
+      onAgeSet(ageNum, unit);
+    }
+  };
+
+  return (
+    <div className="bg-blue-50 p-4 rounded-lg mb-4 mx-3 mt-3">
+      <p className="text-sm font-medium mb-2">
+        👶 For accurate pediatric advice:
+      </p>
+      <div className="flex gap-2">
+        <input
+          type="number"
+          value={age}
+          onChange={(e) => setAge(e.target.value)}
+          placeholder="Child's age"
+          className="flex-1 p-2 border rounded"
+          min="0"
+          max="18"
+        />
+        <select
+          value={unit}
+          onChange={(e) => setUnit(e.target.value as "months" | "years")}
+          className="p-2 border rounded"
+        >
+          <option value="months">Months (0-24)</option>
+          <option value="years">Years (2-18)</option>
+        </select>
+        <button
+          type="button"
+          onClick={handleSubmit}
+          className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+        >
+          Set
+        </button>
+      </div>
+      <p className="text-xs text-blue-600 mt-2">
+        Providing age helps me give more accurate, age-appropriate information.
+      </p>
+    </div>
+  );
 }

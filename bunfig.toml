@@ -1,0 +1,91 @@
+# --- Runtime Configuration ---
+[console]
+depth = 5
+
+# For production-like performance during dev, use "error" instead of "warn"
+logLevel = "error"
+
+# --- Package Manager (Turborepo + Monorepo Optimized) ---
+[install]
+# For Turborepo, "isolated" is recommended to prevent phantom dependencies
+# This creates strict dependency isolation similar to pnpm
+linker = "hoisted"
+
+# Text lockfile for better Git collaboration
+saveTextLockfile = true
+
+# Exact versions for medical software stability
+exact = true
+
+# Essential for monorepo workspace linking
+linkWorkspacePackages = true
+
+# Production mode - skip devDependencies in production builds
+production = false
+
+# Disable optional dependencies if not needed (performance gain)
+optional = true
+
+# Faster installs by skipping peer dependency warnings
+peer = true
+
+# --- Cache Configuration (Critical for Performance) ---
+[install.cache]
+# IMPORTANT: Enable cache for faster installs (disable = false)
+# Disabling cache hurts performance significantly
+disable = false
+
+# Don't bypass manifest cache for faster resolution
+disableManifest = false
+
+# --- Test Runner (Optimized for Monorepo) ---
+[test]
+# Coverage settings
+coverage = true
+coverageThreshold = 0.9
+
+# Set root to current directory
+root = "./"
+
+# More comprehensive ignore patterns for Turborepo
+coveragePathIgnorePatterns = [
+  "**/src-tauri/**",
+  "**/migrations/**",
+  "**/node_modules/**",
+  "**/.turbo/**",
+  "**/dist/**",
+  "**/.next/**",
+]
+
+# Multiple reporters for CI/CD integration
+coverageReporter = ["text", "lcov"]
+
+# Skip test files from coverage calculation
+coverageSkipTestFiles = true
+
+# Preload global test setup (if you have one)
+# preload = ["./test-setup.ts"]
+
+# --- Run Configuration ---
+[run]
+# Force Bun runtime for all scripts
+bun = true
+
+# System shell for Linux compatibility
+shell = "system"
+
+# --- Performance: Reduce Memory Usage (Optional) ---
+# Only enable if you experience memory pressure
+smol = false
+
+# --- Debugging ---
+[debug]
+editor = "code"
+
+# --- JSX Configuration (for TanStack Start) ---
+jsx = "react-jsx"
+jsxImportSource = "react"
+
+# --- Development Server (if using Bun.serve) ---
+# Preload scripts before running
+# preload = ["./src/instrumentation.ts"]

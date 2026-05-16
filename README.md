@@ -80,12 +80,12 @@ If you want to add app-specific blocks instead of shared primitives, run the sha
 ```
 clinic/
 ├── apps/
-│   └── web/         # Fullstack application (React + TanStack Start)
+  └── web/         # Fullstack application (React + TanStack Start)
 ├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-│   ├── api/         # API layer / business logic
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
+  ├── ui/          # Shared shadcn/ui components and styles
+  ├── api/         # API layer / business logic
+  ├── auth/        # Authentication configuration & logic
+  └── db/          # Database schema & queries
 ```
 
 ## Available Scripts
@@ -103,3 +103,38 @@ clinic/
 - `bun run build:desktop`: Build the stable Electrobun desktop app
 - `bun run build:desktop:canary`: Build the canary Electrobun desktop app
 - Note: Desktop builds package static web assets. TanStack Start needs a static/export build configuration before desktop packaging will work.
+
+## Telegram Bot
+
+Your bot is available at [t.me/MezoClBot](https://t.me/MezoClBot).
+
+### API Configuration
+To access the HTTP API, use your bot token. **Keep your token secure.**
+
+> **Note:** For a full description of the Bot API, visit the [official documentation](https://core.telegram.org/bots/api).
+
+## Security Disclaimer
+
+OpenClaw is a hobby project in beta. It acts as a personal agent with a single trusted operator boundary.
+
+### Best Practices
+- **Access Control:** Use pairing/allowlists and mention gating.
+- **Isolation:** For multi-user setups, split trust boundaries (separate credentials/hosts) and isolate DM sessions.
+- **Privilege:** Use sandboxing and least-privilege tools.
+- **Secrets:** Keep sensitive credentials out of the agent's reachable filesystem.
+
+### Maintenance
+Run these commands regularly:
+```bash
+openclaw security audit --deep
+openclaw security audit --fix
+```
+
+## External Tools
+
+### Web Search
+If using DuckDuckGo Search, ensure an API key is configured:
+```bash
+openclaw configure --section web
+```
+Docs: [https://docs.openclaw.ai/tools/web](https://docs.openclaw.ai/tools/web)
